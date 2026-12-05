@@ -5,7 +5,7 @@ from _common import ROOT, BASE, COL, TODAY
 def file_day(rel):
     p=os.path.join(ROOT,rel)
     s=open(p,encoding='utf-8').read(); m=re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"',s)
-    if m and not rel.endswith(('index.html','doctor.html')) and '/cat-' not in rel: return m.group(1)
+    if m and not rel.endswith(('index.html','doctor.html')) and '/cat-' not in rel and '/visit-' not in rel: return m.group(1)
     dirty=subprocess.run(['git','status','--porcelain','--',rel],cwd=ROOT,capture_output=True,text=True).stdout.strip()
     if dirty: return TODAY
     d=subprocess.run(['git','log','-1','--format=%cs','--',rel],cwd=ROOT,capture_output=True,text=True).stdout.strip()

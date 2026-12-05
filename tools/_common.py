@@ -9,7 +9,7 @@ def site(): return json.load(open(os.path.join(ROOT,'tools','site.json'),encodin
 def redirects(): return site().get('redirects',{})   # 다른 칼럼으로 합쳐져 이동 페이지만 남은 주소 {옛 slug: 새 slug}
 def column_slugs():
     rd=redirects()
-    return sorted(f[:-5] for f in os.listdir(COL) if f.endswith('.html') and f[:-5] not in NON_COLUMN and not f.startswith('cat-') and f[:-5] not in rd)
+    return sorted(f[:-5] for f in os.listdir(COL) if f.endswith('.html') and f[:-5] not in NON_COLUMN and not f.startswith(('cat-','visit-')) and f[:-5] not in rd)
 def read(slug): return open(COL+slug+'.html',encoding='utf-8').read()
 def write(slug,s): open(COL+slug+'.html','w',encoding='utf-8').write(s)
 def touch(s,date=None):
