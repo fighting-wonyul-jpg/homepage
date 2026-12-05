@@ -21,7 +21,7 @@ def apply():
     keep=[]
     for m in re.finditer(r'  <url><loc>([^<]+)</loc>.*?</url>\n',sm):
         name=m.group(1).rsplit('/',1)[-1][:-5]
-        if not core or name=='' or name=='doctor' or name.startswith('cat-') or name in core: keep.append(m.group(0))
+        if not core or name=='' or name=='doctor' or name.startswith(('cat-','visit-')) or name in core: keep.append(m.group(0))
     head=sm[:sm.index('  <url>')]
     open(os.path.join(ROOT,'sitemap-google.xml'),'w',encoding='utf-8').write(head+''.join(keep)+'</urlset>\n')
     return len(core),len(keep)
